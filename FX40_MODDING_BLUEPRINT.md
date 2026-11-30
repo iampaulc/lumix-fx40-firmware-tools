@@ -1,12 +1,20 @@
-# Panasonic Lumix DMC-FX40 - Reverse Engineering & Modding Blueprint
+# Panasonic Lumix DMC-FX40 / DMC-FX48 - Reverse Engineering & Modding Blueprint
 
-- **Firmware**: `FX40_110.bin` (v1.10, 10028544 bytes)
-- **MD5 (@0x040)**: `ee24665993689efaf5fdde837d2f8f41` (verified)
-- **SHA-256 roundtrip**: `1e36aeb45edf142311acdc9e04f3c85a30fe41932cf368d349f1f070f3022a14`
-- **SDRAM VMA**: `0x77900000`
-- **Ghidra 12.2 C**: **6 917 functions** (99.99% clean, 297 293 lines, 7.22 MB)
+## 1. Hardware & Encryption Summary
 
-## Partitions (13)
+- **Camera**: Panasonic Lumix DMC-FX40 / DMC-FX48
+- **SoC / CPU**: Venus Engine V (MN103S / AM33) (`mn10300:LE:32:default`)
+- **RTOS**: uITRON
+- **Firmware**: `FX40_110.bin` (v1.10, `10028544` bytes / `0x990600`)
+- **UPD Mode 2 Integrity**:
+  - MD5 (`@0x040..0x04F`): `ee24665993689efaf5fdde837d2f8f41` (100% verified)
+  - Bit-for-bit roundtrip SHA-256: `1e36aeb45edf142311acdc9e04f3c85a30fe41932cf368d349f1f070f3022a14`
+- **SDRAM Load Address (VMA)**: `0x77900000`
+- **Ghidra 12.2 C Decompilation**: **6 917 functions** (**99.99% clean**, 297 293 lines, 7.22 MB) in `decompiled/fx40_program_all.c`
+
+---
+
+## 2. Partition Table (13 Partitions)
 
 | # | Name | File Offset | Size | Flash Address |
 | :--- | :--- | :--- | :--- | :--- |
@@ -24,7 +32,9 @@
 | `11` | `ninsho_fc1` | `0x970600` | `0x4000` (16 KB) | `0x0111c000` |
 | `12` | `ninsho_fc2` | `0x974600` | `0x1c000` (112 KB) | `0x01120000` |
 
-## X-Ray Scan
+---
+
+## 3. Automated Firmware X-Ray (`lumix_fw_tool.mjs scan`)
 
 ```text
 === LUMIX FIRMWARE X-RAY: FX40 v1.10 ===
